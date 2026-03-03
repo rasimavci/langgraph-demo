@@ -1,0 +1,20 @@
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true });
+
+  // This is the string you got from app.getGraph().drawMermaid()
+  const graphDefinition = `
+    graph TD;
+      __start__ --> input_node;
+      input_node --> process_node;
+      process_node --> __end__;
+  `;
+
+  const element = document.querySelector('#graph-container');
+  
+  // Render the chart
+  const { svg } = await mermaid.render('graph-svg', graphDefinition);
+  element.innerHTML = svg;
+</script>
+
+<div id="graph-container"></div>
